@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resonance | Predict Customer Behavior Before You Act</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-elevated: #1a1a25;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: rgba(255, 255, 255, 0.06);
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           SPLASH SCREEN
+           ============================================ */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .splash-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Background Grid Animation */
+        .splash-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Radial Glow */
+        .splash-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        /* Logo Container */
+        .splash-logo {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        /* Orbiting Rings */
+        .splash-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid transparent;
+        }
+
+        .splash-ring-1 {
+            width: 200px;
+            height: 200px;
+            border-top-color: rgba(99, 102, 241, 0.6);
+            border-right-color: rgba(99, 102, 241, 0.2);
+            animation: orbitSpin 2s linear infinite;
+        }
+
+        .splash-ring-2 {
+            width: 240px;
+            height: 240px;
+            border-bottom-color: rgba(139, 92, 246, 0.5);
+            border-left-color: rgba(139, 92, 246, 0.15);
+            animation: orbitSpin 3s linear infinite reverse;
+        }
+
+        .splash-ring-3 {
+            width: 280px;
+            height: 280px;
+            border-top-color: rgba(99, 102, 241, 0.3);
+            animation: orbitSpin 4s linear infinite;
+        }
+
+        @keyframes orbitSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Logo Icon */
+        .splash-icon {
+            width: 120px;
+            height: 120px;
+            background: var(--bg-card);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            box-shadow:
+                0 0 60px rgba(99, 102, 241, 0.3),
+                inset 0 0 30px rgba(99, 102, 241, 0.05);
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .splash-icon svg {
+            width: 60px;
+            height: 60px;
+            color: var(--primary-light);
+            filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.5));
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+
+            0%,
+            100% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Particles */
+        .splash-particles {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            animation: particleFloat 4s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            top: 80%;
+            left: 20%;
+            animation-delay: 0.5s;
+        }
+
+        .particle:nth-child(3) {
+            top: 40%;
+            left: 90%;
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(4) {
+            top: 70%;
+            left: 80%;
+            animation-delay: 1.5s;
+        }
+
+        .particle:nth-child(5) {
+            top: 10%;
+            left: 60%;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(6) {
+            top: 90%;
+            left: 50%;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes particleFloat {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: translateY(0) scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateY(-20px) scale(1);
+            }
+        }
+
+        /* Brand Name */
+        .splash-brand {
+            margin-top: 60px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .splash-title {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleReveal 1s ease-out forwards;
+            opacity: 0;
+            animation-delay: 0.3s;
+        }
+
+        @keyframes titleReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .splash-tagline {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: taglineReveal 1s ease-out forwards;
+            animation-delay: 0.6s;
+        }
+
+        @keyframes taglineReveal {
+            from {
+                opacity: 0;
+                letter-spacing: 10px;
+            }
+
+            to {
+                opacity: 1;
+                letter-spacing: 3px;
+            }
+        }
+
+        /* Loading Bar */
+        .splash-loader {
+            margin-top: 50px;
+            width: 200px;
+            height: 3px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .splash-loader-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            animation: loadProgress 2.5s ease-in-out forwards;
+        }
+
+        @keyframes loadProgress {
+            0% {
+                width: 0%;
+            }
+
+            20% {
+                width: 20%;
+            }
+
+            50% {
+                width: 60%;
+            }
+
+            80% {
+                width: 85%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            padding-top: 64px;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 340px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title svg {
+            width: 12px;
+            height: 12px;
+            opacity: 0.6;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.04) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .how-it-works h3 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .step-item.active {
+            opacity: 1;
+        }
+
+        .step-item.completed {
+            opacity: 0.7;
+        }
+
+        .step-number {
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            background: var(--bg-elevated);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .step-item.active .step-number {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .step-item.completed .step-number {
+            background: var(--accent);
+            color: white;
+        }
+
+        .step-content h4 {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .step-content p {
+            font-size: 10px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Control Cards */
+        .control-card {
+            background: var(--bg-elevated);
+            border-radius: 14px;
+            padding: 18px;
+            border: 1px solid var(--border);
+        }
+
+        .control-value {
+            font-size: 32px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 8px 0 12px;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--bg-dark);
+            border-radius: 100px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(99, 102, 241, 0.5);
+            transition: transform 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Season Grid */
+        .season-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .season-btn {
+            padding: 12px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .season-btn:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .season-btn.active {
+            background: rgba(99, 102, 241, 0.12);
+            border-color: var(--primary);
+            color: var(--primary-light);
+        }
+
+        /* Custom Select */
+        .custom-select {
+            position: relative;
+            width: 100%;
+        }
+
+        .custom-select select {
+            width: 100%;
+            padding: 12px 40px 12px 14px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: all 0.2s ease;
+        }
+
+        .custom-select select:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .custom-select select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .custom-select::after {
+            content: '';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid var(--text-muted);
+            pointer-events: none;
+        }
+
+        .custom-select select option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 10px;
+        }
+
+        /* Category Cards with Images */
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .category-card {
+            position: relative;
+            padding: 0;
+            background: linear-gradient(145deg, #2a2a35 0%, #1a1a22 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+
+        .category-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-card.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: all 0.25s ease;
+        }
+
+        .category-card:hover img,
+        .category-card.active img {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .category-card-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 8px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+            color: var(--text-primary);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .category-card.active .category-card-label {
+            color: var(--primary-light);
+        }
+
+        /* Brand Tier Selector */
+        .brand-tiers {
+            display: flex;
+            gap: 8px;
+        }
+
+        .brand-tier {
+            flex: 1;
+            padding: 12px 8px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .brand-tier:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .brand-tier.active {
+            border-color: var(--primary);
+            color: var(--primary-light);
+        }
+
+        .brand-tier.luxury.active {
+            background: rgba(168, 85, 247, 0.12);
+            border-color: #a855f7;
+            color: #c084fc;
+        }
+
+        .brand-tier.premium.active {
+            background: rgba(99, 102, 241, 0.12);
+            border-color: #6366f1;
+            color: #818cf8;
+        }
+
+        .brand-tier.value.active {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: #10b981;
+            color: #34d399;
+        }
+
+        .brand-tier-icon {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .stat-item {
+            background: var(--bg-dark);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Run Button */
+        .run-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.35);
+            margin-top: auto;
+        }
+
+        .run-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(99, 102, 241, 0.45);
+        }
+
+        .run-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .run-btn.running {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            box-shadow: 0 6px 24px rgba(245, 158, 11, 0.4);
+        }
+
+        /* Simulation Area */
+        .simulation-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Metrics Bar */
+        .metrics-bar {
+            display: flex;
+            gap: 16px;
+            padding: 20px 28px;
+            background: rgba(18, 18, 26, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .metric-card {
+            flex: 1;
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+        }
+
+        .metric-card.revenue::before {
+            background: var(--gradient-success);
+        }
+
+        .metric-card.churn::before {
+            background: linear-gradient(90deg, #ef4444, #f87171);
+        }
+
+        .metric-card.conversion::before {
+            background: var(--gradient-primary);
+        }
+
+        .metric-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .metric-card.revenue .metric-value {
+            color: var(--accent);
+        }
+
+        .metric-card.churn .metric-value {
+            color: var(--danger);
+        }
+
+        .metric-card.conversion .metric-value {
+            color: var(--primary-light);
+        }
+
+        .metric-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            margin-top: 6px;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .metric-change.positive {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+        }
+
+        .metric-change.negative {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        /* ============================================
+           PROFESSIONAL DASHBOARD VISUALIZATION
+           ============================================ */
+        .viz-canvas {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.02) 0%, transparent 70%);
+        }
+
+        /* Subtle Grid Background */
+        .viz-canvas::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.5;
+        }
+
+        /* Dashboard Container */
+        .dashboard-view {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            flex-direction: column;
+            gap: 24px;
+            z-index: 10;
+        }
+
+        .dashboard-view.show {
+            display: flex;
+        }
+
+        /* Scenario Summary Card */
+        .scenario-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .scenario-product {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .product-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(145deg, #3a3a45 0%, #252530 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .product-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .product-details .product-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .scenario-divider {
+            width: 1px;
+            height: 50px;
+            background: var(--border);
+        }
+
+        .scenario-params {
+            display: flex;
+            gap: 24px;
+            flex: 1;
+        }
+
+        .param-item {
+            text-align: center;
+        }
+
+        .param-value {
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .param-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .scenario-status {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .scenario-status .status-pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        /* Agent Status Cards Grid */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .agent-status-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agent-status-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--agent-color);
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+
+        .agent-status-card.active::before {
+            opacity: 1;
+        }
+
+        .agent-status-card.active {
+            border-color: var(--agent-color);
+            box-shadow: 0 0 20px rgba(var(--agent-color-rgb), 0.1);
+        }
+
+        .agent-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .agent-card-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            background: var(--agent-color);
+        }
+
+        .agent-card-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .agent-card-info span {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .agent-card-decision {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            min-height: 36px;
+            opacity: 0.5;
+        }
+
+        .agent-status-card.active .agent-card-decision {
+            opacity: 1;
+        }
+
+        .agent-card-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            opacity: 0;
+            transform: translateY(5px);
+            transition: all 0.3s ease;
+        }
+
+        .agent-status-card.active .agent-card-action {
+            opacity: 1;
+            transform: translateY(0);
+            color: var(--agent-color);
+            background: rgba(var(--agent-color-rgb), 0.1);
+        }
+
+        /* Agent Color Variables */
+        .agent-status-card.budget {
+            --agent-color: #f59e0b;
+            --agent-color-rgb: 245, 158, 11;
+        }
+
+        .agent-status-card.premium {
+            --agent-color: #6366f1;
+            --agent-color-rgb: 99, 102, 241;
+        }
+
+        .agent-status-card.impulse {
+            --agent-color: #10b981;
+            --agent-color-rgb: 16, 185, 129;
+        }
+
+        .agent-status-card.loyal {
+            --agent-color: #ec4899;
+            --agent-color-rgb: 236, 72, 153;
+        }
+
+        /* Simulation Progress */
+        .sim-progress {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+        }
+
+        .sim-progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .sim-progress-header span {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sim-progress-header strong {
+            font-size: 12px;
+            color: var(--primary-light);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-dark);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient-primary);
+            border-radius: 100px;
+            transition: width 0.3s ease;
+        }
+
+        /* Welcome State */
+        .welcome-state {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 20;
+        }
+
+        .welcome-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.1);
+        }
+
+        .welcome-icon svg {
+            width: 36px;
+            height: 36px;
+            color: var(--primary-light);
+        }
+
+        .welcome-state h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .welcome-state p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        /* Thoughts Panel */
+        .thoughts-panel {
+            width: 360px;
+            background: var(--bg-card);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-title h3 {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .panel-title svg {
+            width: 16px;
+            height: 16px;
+            color: var(--primary-light);
+        }
+
+        .live-indicator {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .live-indicator.show {
+            display: flex;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .panel-subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .thought-stream {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .thought-empty {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-muted);
+            padding: 32px;
+        }
+
+        .thought-empty svg {
+            width: 40px;
+            height: 40px;
+            opacity: 0.2;
+            margin-bottom: 14px;
+        }
+
+        .thought-empty p {
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Thought Bubble */
+        .thought-bubble {
+            background: var(--bg-elevated);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-left: 3px solid;
+            animation: bubbleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes bubbleIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .thought-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .thought-agent {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .thought-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .thought-name {
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .thought-time {
+            font-size: 9px;
+            color: var(--text-muted);
+        }
+
+        .thought-content {
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .thought-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Spin animation for loading */
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spinning {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-bg"></div>
+        <div class="splash-glow"></div>
+
+        <!-- Particles -->
+        <div class="splash-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <!-- Animated Logo -->
+        <div class="splash-logo">
+            <div class="splash-ring splash-ring-1"></div>
+            <div class="splash-ring splash-ring-2"></div>
+            <div class="splash-ring splash-ring-3"></div>
+            <div class="splash-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Brand -->
+        <div class="splash-brand">
+            <h1 class="splash-title">Resonance</h1>
+            <p class="splash-tagline">Predict Before You Act</p>
+        </div>
+
+        <!-- Loader -->
+        <div class="splash-loader">
+            <div class="splash-loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path>
+                </svg>
+            </div>
+            <span class="logo-text">Resonance</span>
+        </div>
+        <div class="nav-status" id="statusBadge">
+            <div class="status-dot"></div>
+            <span id="statusText">Ready to Simulate</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <!-- How It Works -->
+            <div class="how-it-works">
+                <h3>🎯 The Resonance Way</h3>
+                <div class="step-list">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Clone</h4>
+                            <p>Create AI Digital Twins from your data</p>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Simulate</h4>
+                            <p>Adjust pricing and conditions</p>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Watch</h4>
+                            <p>See customers react in real-time</p>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Decide</h4>
+                            <p>Get predictions before you act</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discount Control -->
+            <div class="control-card">
+                <div class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 12h8M12 8v8"></path>
+                    </svg>
+                    Discount Level
+                </div>
+                <div class="control-value" id="discountValue">20%</div>
+                <input type="range" id="discountSlider" min="0" max="100" value="20">
+            </div>
+
+            <!-- Product Category -->
+            <div class="control-card">
+                <div class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z">
+                        </path>
+                    </svg>
+                    Product Category
+                </div>
+                <div class="category-cards">
+                    <div class="category-card active" onclick="setCategory('tshirts', this)">
+                        <img src="images/tshirt.png" alt="T-Shirts">
+                        <span class="category-card-label">T-Shirts</span>
+                    </div>
+                    <div class="category-card" onclick="setCategory('jeans', this)">
+                        <img src="images/jeans.png" alt="Jeans">
+                        <span class="category-card-label">Jeans</span>
+                    </div>
+                    <div class="category-card" onclick="setCategory('dresses', this)">
+                        <img src="images/dress.png" alt="Dresses">
+                        <span class="category-card-label">Dresses</span>
+                    </div>
+                    <div class="category-card" onclick="setCategory('jackets', this)">
+                        <img src="images/jacket.png" alt="Jackets">
+                        <span class="category-card-label">Jackets</span>
+                    </div>
+                    <div class="category-card" onclick="setCategory('shoes', this)">
+                        <img src="images/shoes.png" alt="Shoes">
+                        <span class="category-card-label">Shoes</span>
+                    </div>
+                    <div class="category-card" onclick="setCategory('accessories', this)">
+                        <img src="images/accessories.png" alt="Accessories">
+                        <span class="category-card-label">Accessories</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Tier -->
+            <div class="control-card">
+                <div class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                        </polygon>
+                    </svg>
+                    Brand Tier
+                </div>
+                <div class="brand-tiers">
+                    <button class="brand-tier luxury" onclick="setBrand('luxury', this)">
+                        <span class="brand-tier-icon">👑</span>
+                        Luxury
+                    </button>
+                    <button class="brand-tier premium active" onclick="setBrand('premium', this)">
+                        <span class="brand-tier-icon">💎</span>
+                        Premium
+                    </button>
+                    <button class="brand-tier value" onclick="setBrand('value', this)">
+                        <span class="brand-tier-icon">💰</span>
+                        Value
+                    </button>
+                </div>
+            </div>
+
+            <!-- Season Selection -->
+            <div class="control-card">
+                <div class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                        </path>
+                    </svg>
+                    Season
+                </div>
+                <div class="season-grid">
+                    <button class="season-btn active" onclick="setSeason('spring', this)">🌸 Spring</button>
+                    <button class="season-btn" onclick="setSeason('summer', this)">☀️ Summer</button>
+                    <button class="season-btn" onclick="setSeason('fall', this)">🍂 Fall</button>
+                    <button class="season-btn" onclick="setSeason('winter', this)">❄️ Winter</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="control-card">
+                <div class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    Digital Twins
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">3,900</div>
+                        <div class="stat-label">Total Agents</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Personas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Run Button -->
+            <button class="run-btn" id="runBtn" onclick="runSimulation()">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Run Simulation
+            </button>
+        </aside>
+
+        <!-- Center Simulation Area -->
+        <main class="simulation-area">
+            <!-- Metrics Bar -->
+            <div class="metrics-bar">
+                <div class="metric-card revenue">
+                    <div class="metric-label">Projected Revenue</div>
+                    <div class="metric-value">$<span id="revenueValue">142,500</span></div>
+                    <div class="metric-change positive" id="revenueChange">↑ +12.4%</div>
+                </div>
+                <div class="metric-card churn">
+                    <div class="metric-label">Churn Risk</div>
+                    <div class="metric-value" id="churnValue">8.2%</div>
+                    <div class="metric-change negative" id="churnChange">↓ +2.1%</div>
+                </div>
+                <div class="metric-card conversion">
+                    <div class="metric-label">Conversion Rate</div>
+                    <div class="metric-value" id="conversionValue">67%</div>
+                    <div class="metric-change positive" id="conversionChange">↑ +5.3%</div>
+                </div>
+            </div>
+
+            <!-- Visualization Canvas -->
+            <div class="viz-canvas">
+                <!-- Welcome State -->
+                <div class="welcome-state" id="welcomeState">
+                    <div class="welcome-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </div>
+                    <h2>Ready to Simulate</h2>
+                    <p>Adjust your parameters and click "Run Simulation" to see how your digital customers react.</p>
+                </div>
+
+                <!-- Dashboard View (replaces orbital animation) -->
+                <div class="dashboard-view" id="dashboardView">
+                    <!-- Scenario Summary -->
+                    <div class="scenario-card">
+                        <div class="scenario-product">
+                            <div class="product-icon" id="productIcon">
+                                <img src="images/tshirt.png" alt="Product" id="productImage">
+                            </div>
+                            <div class="product-details">
+                                <h3 id="productName">T-Shirts</h3>
+                                <p class="product-meta"><span id="brandName">Premium</span> Brand</p>
+                            </div>
+                        </div>
+                        <div class="scenario-divider"></div>
+                        <div class="scenario-params">
+                            <div class="param-item">
+                                <div class="param-value" id="paramDiscount">20%</div>
+                                <div class="param-label">Discount</div>
+                            </div>
+                            <div class="param-item">
+                                <div class="param-value" id="paramSeason">🌸</div>
+                                <div class="param-label">Season</div>
+                            </div>
+                        </div>
+                        <div class="scenario-status">
+                            <div class="status-pulse"></div>
+                            Simulating
+                        </div>
+                    </div>
+
+                    <!-- Agent Status Cards -->
+                    <div class="agents-grid">
+                        <div class="agent-status-card budget" id="card-budget">
+                            <div class="agent-card-header">
+                                <div class="agent-card-avatar">💰</div>
+                                <div class="agent-card-info">
+                                    <h4>Budget Hunter</h4>
+                                    <span>Price Sensitive</span>
+                                </div>
+                            </div>
+                            <p class="agent-card-decision" id="decision-budget">Waiting for simulation...</p>
+                            <div class="agent-card-action" id="action-budget">
+                                <span>🚶</span> Awaiting
+                            </div>
+                        </div>
+
+                        <div class="agent-status-card premium" id="card-premium">
+                            <div class="agent-card-header">
+                                <div class="agent-card-avatar">💎</div>
+                                <div class="agent-card-info">
+                                    <h4>Premium Buyer</h4>
+                                    <span>Brand Loyal</span>
+                                </div>
+                            </div>
+                            <p class="agent-card-decision" id="decision-premium">Waiting for simulation...</p>
+                            <div class="agent-card-action" id="action-premium">
+                                <span>🚶</span> Awaiting
+                            </div>
+                        </div>
+
+                        <div class="agent-status-card impulse" id="card-impulse">
+                            <div class="agent-card-header">
+                                <div class="agent-card-avatar">⚡</div>
+                                <div class="agent-card-info">
+                                    <h4>Impulse Shopper</h4>
+                                    <span>Quick Decisions</span>
+                                </div>
+                            </div>
+                            <p class="agent-card-decision" id="decision-impulse">Waiting for simulation...</p>
+                            <div class="agent-card-action" id="action-impulse">
+                                <span>🚶</span> Awaiting
+                            </div>
+                        </div>
+
+                        <div class="agent-status-card loyal" id="card-loyal">
+                            <div class="agent-card-header">
+                                <div class="agent-card-avatar">❤️</div>
+                                <div class="agent-card-info">
+                                    <h4>Loyal Customer</h4>
+                                    <span>Repeat Buyer</span>
+                                </div>
+                            </div>
+                            <p class="agent-card-decision" id="decision-loyal">Waiting for simulation...</p>
+                            <div class="agent-card-action" id="action-loyal">
+                                <span>🚶</span> Awaiting
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="sim-progress">
+                        <div class="sim-progress-header">
+                            <span>Simulation Progress</span>
+                            <strong id="progressPercent">0%</strong>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel - Thoughts -->
+        <aside class="thoughts-panel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        Agent Thoughts
+                    </h3>
+                    <div class="live-indicator" id="liveIndicator">
+                        <div class="live-dot"></div>
+                        Live
+                    </div>
+                </div>
+                <p class="panel-subtitle">Watch your customers think and react</p>
+            </div>
+
+            <div class="thought-stream" id="thoughtStream">
+                <div class="thought-empty" id="emptyThoughts">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <p>Run a simulation to see how your customers would react to changes.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // State
+        const state = {
+            discount: 20,
+            season: 'spring',
+            category: 'tshirts',
+            brand: 'premium',
+            isRunning: false,
+            revenue: 142500,
+            churn: 8.2,
+            conversion: 67
+        };
+
+        // Product categories for contextual thoughts
+        const categories = {
+            tshirts: { name: 'T-Shirts', emoji: '👕', image: 'images/tshirt.png' },
+            jeans: { name: 'Jeans', emoji: '👖', image: 'images/jeans.png' },
+            dresses: { name: 'Dresses', emoji: '👗', image: 'images/dress.png' },
+            jackets: { name: 'Jackets', emoji: '🧥', image: 'images/jacket.png' },
+            shoes: { name: 'Shoes', emoji: '👟', image: 'images/shoes.png' },
+            accessories: { name: 'Accessories', emoji: '👜', image: 'images/accessories.png' }
+        };
+
+        // Brand tiers for contextual thoughts
+        const brands = {
+            luxury: { name: 'Luxury', priceMultiplier: 2.5 },
+            premium: { name: 'Premium', priceMultiplier: 1.5 },
+            value: { name: 'Value', priceMultiplier: 0.8 }
+        };
+
+        // Agents with contextual thoughts based on category and brand
+        const agents = {
+            budget: {
+                id: 'agent-budget',
+                name: 'Budget Hunter',
+                emoji: '💰',
+                color: '#f59e0b',
+                getThoughts: (level, cat, brand) => {
+                    const catName = categories[cat].name.toLowerCase();
+                    const thoughts = {
+                        low: [
+                            `${state.discount}% off ${catName}? Not enough. Waiting for better deals.`,
+                            `I found cheaper ${catName} elsewhere. Passing on this.`,
+                            `This ${brand} brand is too pricey for me right now.`
+                        ],
+                        medium: [
+                            `${state.discount}% off ${catName}! That's more like it. Adding to cart.`,
+                            `This discount finally makes these ${catName} affordable.`,
+                            `Good price point for ${brand} quality. I'm in.`
+                        ],
+                        high: [
+                            `${state.discount}% OFF ${catName.toUpperCase()}?! Buying multiple!`,
+                            `Best ${catName} deal I've seen! Stocking up now.`,
+                            `${brand} ${catName} at this price? Take my money!`
+                        ]
+                    };
+                    return thoughts[level][Math.floor(Math.random() * thoughts[level].length)];
+                },
+                actions: { low: '🚶 Left store', medium: '🛒 Added to cart', high: '✅ Purchased' }
+            },
+            premium: {
+                id: 'agent-premium',
+                name: 'Premium Buyer',
+                emoji: '💎',
+                color: '#6366f1',
+                getThoughts: (level, cat, brand) => {
+                    const catName = categories[cat].name.toLowerCase();
+                    const thoughts = {
+                        low: [
+                            `Quality ${catName} are worth full price. Purchasing now.`,
+                            `${brand} ${catName} are my go-to. Express shipping selected.`,
+                            `I don't need a discount for premium ${catName}.`
+                        ],
+                        medium: [
+                            `Nice bonus discount on ${catName}, but I'd buy anyway.`,
+                            `${brand} quality justifies any price. Adding the best.`,
+                            `Getting the premium ${catName} line. Discount is just a perk.`
+                        ],
+                        high: [
+                            `Why are these ${catName} so discounted? Quality concern...`,
+                            `${state.discount}% off ${brand}? Feels wrong. Reconsidering.`,
+                            `Heavy discounts on luxury ${catName}? What's the catch?`
+                        ]
+                    };
+                    return thoughts[level][Math.floor(Math.random() * thoughts[level].length)];
+                },
+                actions: { low: '✅ Purchased', medium: '✅ Purchased', high: '🤔 Hesitating' }
+            },
+            impulse: {
+                id: 'agent-impulse',
+                name: 'Impulse Shopper',
+                emoji: '⚡',
+                color: '#10b981',
+                getThoughts: (level, cat, brand) => {
+                    const catName = categories[cat].name.toLowerCase();
+                    const thoughts = {
+                        low: [
+                            `Ooh, cute ${catName}! *impulse adds to cart*`,
+                            `Didn't need ${catName} but couldn't resist clicking buy!`,
+                            `Those ${brand} ${catName} are calling my name...`
+                        ],
+                        medium: [
+                            `${catName} on SALE? Instant purchase activated!`,
+                            `Buying two colors of these ${catName}. Why not?`,
+                            `${brand} ${catName} at ${state.discount}% off? DONE.`
+                        ],
+                        high: [
+                            `${state.discount}% OFF ${catName.toUpperCase()}!! *adds everything*`,
+                            `My cart is full of ${catName} but NO REGRETS!`,
+                            `Emergency shopping spree on ${brand} ${catName}!`
+                        ]
+                    };
+                    return thoughts[level][Math.floor(Math.random() * thoughts[level].length)];
+                },
+                actions: { low: '⚡ Impulse buy', medium: '🛒 Multiple items', high: '🎉 Shopping spree' }
+            },
+            loyal: {
+                id: 'agent-loyal',
+                name: 'Loyal Customer',
+                emoji: '❤️',
+                color: '#ec4899',
+                getThoughts: (level, cat, brand) => {
+                    const catName = categories[cat].name.toLowerCase();
+                    const thoughts = {
+                        low: [
+                            `Been buying ${brand} ${catName} for years. Staying loyal.`,
+                            `My rewards points make these ${catName} worth it.`,
+                            `Brand loyalty > discounts. Getting my usual ${catName}.`
+                        ],
+                        medium: [
+                            `Love the member discount on ${catName}! Sharing with friends.`,
+                            `Extra perks for loyal ${brand} customers like me!`,
+                            `Recommending these ${catName} for referral bonus.`
+                        ],
+                        high: [
+                            `Amazing ${catName} deal for loyal customers like me!`,
+                            `This is why I stick with ${brand}. Buying gifts for everyone!`,
+                            `${state.discount}% off ${catName}? Perfect gifting opportunity!`
+                        ]
+                    };
+                    return thoughts[level][Math.floor(Math.random() * thoughts[level].length)];
+                },
+                actions: { low: '💳 Used rewards', medium: '📧 Shared referral', high: '🎁 Bought gifts' }
+            }
+        };
+
+        // Category selection
+        function setCategory(category, btn) {
+            state.category = category;
+            document.querySelectorAll('.category-card').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updateSteps(2);
+        }
+
+        // Brand selection
+        function setBrand(brand, btn) {
+            state.brand = brand;
+            document.querySelectorAll('.brand-tier').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updateSteps(2);
+        }
+
+        // DOM Elements
+        const discountSlider = document.getElementById('discountSlider');
+        const discountValue = document.getElementById('discountValue');
+        const runBtn = document.getElementById('runBtn');
+        const welcomeState = document.getElementById('welcomeState');
+        const dashboardView = document.getElementById('dashboardView');
+        const thoughtStream = document.getElementById('thoughtStream');
+        const emptyThoughts = document.getElementById('emptyThoughts');
+        const liveIndicator = document.getElementById('liveIndicator');
+        const statusText = document.getElementById('statusText');
+        const statusBadge = document.getElementById('statusBadge');
+
+        // Season emoji mapping
+        const seasonEmojis = {
+            spring: '🌸',
+            summer: '☀️',
+            fall: '🍂',
+            winter: '❄️'
+        };
+
+        // Discount slider
+        discountSlider.addEventListener('input', (e) => {
+            state.discount = parseInt(e.target.value);
+            discountValue.textContent = state.discount + '%';
+            updateSteps(2);
+        });
+
+        // Season
+        function setSeason(season, btn) {
+            state.season = season;
+            document.querySelectorAll('.season-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updateSteps(2);
+        }
+
+        // Steps
+        function updateSteps(activeStep) {
+            document.querySelectorAll('.step-item').forEach((item, i) => {
+                const step = i + 1;
+                item.classList.remove('active', 'completed');
+                if (step < activeStep) item.classList.add('completed');
+                else if (step === activeStep) item.classList.add('active');
+            });
+        }
+
+        // Discount level
+        function getDiscountLevel() {
+            if (state.discount < 20) return 'low';
+            if (state.discount < 40) return 'medium';
+            return 'high';
+        }
+
+        // Update scenario card
+        function updateScenarioCard() {
+            document.getElementById('productImage').src = categories[state.category].image;
+            document.getElementById('productName').textContent = categories[state.category].name;
+            document.getElementById('brandName').textContent = brands[state.brand].name;
+            document.getElementById('paramDiscount').textContent = state.discount + '%';
+            document.getElementById('paramSeason').textContent = seasonEmojis[state.season];
+        }
+
+        // Update agent card
+        function updateAgentCard(agentKey, thought, action) {
+            const card = document.getElementById(`card-${agentKey}`);
+            const decisionEl = document.getElementById(`decision-${agentKey}`);
+            const actionEl = document.getElementById(`action-${agentKey}`);
+
+            card.classList.add('active');
+            decisionEl.textContent = `"${thought}"`;
+            actionEl.innerHTML = `<span>${action.split(' ')[0]}</span> ${action.split(' ').slice(1).join(' ')}`;
+        }
+
+        // Update progress bar
+        function updateProgress(percent) {
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('progressPercent').textContent = percent + '%';
+        }
+
+        // Reset agent cards
+        function resetAgentCards() {
+            Object.keys(agents).forEach(key => {
+                const card = document.getElementById(`card-${key}`);
+                card.classList.remove('active');
+                document.getElementById(`decision-${key}`).textContent = 'Waiting for simulation...';
+                document.getElementById(`action-${key}`).innerHTML = '<span>🚶</span> Awaiting';
+            });
+        }
+
+        // Create thought bubble
+        function createThought(agent, level) {
+            const thought = agent.getThoughts(level, state.category, state.brand);
+            const action = agent.actions[level];
+
+            const bubble = document.createElement('div');
+            bubble.className = 'thought-bubble';
+            bubble.style.borderLeftColor = agent.color;
+            bubble.innerHTML = `
+                <div class="thought-header">
+                    <div class="thought-agent">
+                        <div class="thought-avatar" style="background: linear-gradient(135deg, ${agent.color}, ${agent.color}cc);">
+                            ${agent.emoji}
+                        </div>
+                        <span class="thought-name">${agent.name}</span>
+                    </div>
+                    <span class="thought-time">${new Date().toLocaleTimeString()}</span>
+                </div>
+                <div class="thought-content">"${thought}"</div>
+                <div class="thought-action">${action}</div>
+            `;
+            return { bubble, thought, action };
+        }
+
+        // Update metrics
+        function updateMetrics() {
+            const discount = state.discount;
+            const level = getDiscountLevel();
+
+            let revenueMultiplier = 1 + (discount / 150);
+            if (level === 'high') revenueMultiplier *= 0.85;
+            const newRevenue = Math.floor(142000 * revenueMultiplier + Math.random() * 5000);
+
+            const baseChurn = level === 'low' ? 12 : level === 'medium' ? 8 : 5;
+            const newChurn = baseChurn + (Math.random() * 3 - 1.5);
+
+            const baseConversion = level === 'low' ? 45 : level === 'medium' ? 67 : 82;
+            const newConversion = Math.min(95, baseConversion + Math.floor(Math.random() * 10));
+
+            animateValue('revenueValue', state.revenue, newRevenue, true);
+            document.getElementById('churnValue').textContent = newChurn.toFixed(1) + '%';
+            document.getElementById('conversionValue').textContent = newConversion + '%';
+
+            const revUp = newRevenue > state.revenue;
+            const churnUp = newChurn > state.churn;
+            const convUp = newConversion > state.conversion;
+
+            document.getElementById('revenueChange').className = `metric-change ${revUp ? 'positive' : 'negative'}`;
+            document.getElementById('revenueChange').textContent = `${revUp ? '↑' : '↓'} ${(Math.random() * 10 + 2).toFixed(1)}%`;
+
+            document.getElementById('churnChange').className = `metric-change ${churnUp ? 'negative' : 'positive'}`;
+            document.getElementById('churnChange').textContent = `${churnUp ? '↓' : '↑'} ${(Math.random() * 5 + 1).toFixed(1)}%`;
+
+            document.getElementById('conversionChange').className = `metric-change ${convUp ? 'positive' : 'negative'}`;
+            document.getElementById('conversionChange').textContent = `${convUp ? '↑' : '↓'} ${(Math.random() * 8 + 2).toFixed(1)}%`;
+
+            state.revenue = newRevenue;
+            state.churn = newChurn;
+            state.conversion = newConversion;
+        }
+
+        function animateValue(id, start, end, format = false) {
+            const el = document.getElementById(id);
+            const duration = 800;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(start + (end - start) * eased);
+                el.textContent = format ? current.toLocaleString() : current;
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // Run simulation
+        function runSimulation() {
+            if (state.isRunning) return;
+            state.isRunning = true;
+
+            // UI updates
+            runBtn.classList.add('running');
+            runBtn.innerHTML = `<svg class="spinning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg> Simulating...`;
+
+            statusText.textContent = 'Agents Thinking...';
+            statusBadge.style.background = 'rgba(245, 158, 11, 0.1)';
+            statusBadge.style.borderColor = 'rgba(245, 158, 11, 0.2)';
+            statusBadge.style.color = '#f59e0b';
+
+            welcomeState.style.display = 'none';
+            dashboardView.classList.add('show');
+            liveIndicator.classList.add('show');
+
+            // Update scenario card with current settings
+            updateScenarioCard();
+            resetAgentCards();
+            updateProgress(0);
+
+            if (emptyThoughts) emptyThoughts.style.display = 'none';
+            updateSteps(3);
+
+            const level = getDiscountLevel();
+            const agentKeys = Object.keys(agents);
+            const shuffled = agentKeys.sort(() => 0.5 - Math.random());
+
+            shuffled.forEach((key, index) => {
+                setTimeout(() => {
+                    const agent = agents[key];
+                    const { bubble, thought, action } = createThought(agent, level);
+
+                    // Update the agent card
+                    updateAgentCard(key, thought, action);
+
+                    // Add to thought stream
+                    thoughtStream.insertBefore(bubble, thoughtStream.firstChild);
+
+                    // Update progress
+                    const progress = Math.round(((index + 1) / shuffled.length) * 100);
+                    updateProgress(progress);
+
+                    if (index === 0) updateMetrics();
+
+                    if (index === shuffled.length - 1) {
+                        setTimeout(() => finishSimulation(), 800);
+                    }
+                }, (index + 1) * 900);
+            });
+        }
+
+        function finishSimulation() {
+            state.isRunning = false;
+
+            runBtn.classList.remove('running');
+            runBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Run Again`;
+
+            statusText.textContent = 'Simulation Complete';
+            statusBadge.style.background = 'rgba(16, 185, 129, 0.1)';
+            statusBadge.style.borderColor = 'rgba(16, 185, 129, 0.2)';
+            statusBadge.style.color = '#10b981';
+
+            updateSteps(4);
+        }
+
+        // Initialize
+        updateSteps(1);
+
+        // Splash Screen - fade out after loading
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splashScreen');
+                splash.classList.add('fade-out');
+
+                // Remove from DOM after transition
+                setTimeout(() => {
+                    splash.remove();
+                }, 800);
+            }, 3000); // Show splash for 3 seconds
+        });
+    </script>
+</body>
+
+</html>
